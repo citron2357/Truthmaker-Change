@@ -1,0 +1,768 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage[a4paper, margin=2.54cm]{geometry}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm, stmaryrd}
+\usepackage[authoryear,round]{natbib}
+\bibliographystyle{chicago}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{convention}{Convention}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{observation}{Observation}[section]
+\newtheorem{remark}{Remark}[section]
+\newcommand{\fal}{\mathrel{\text{\reflectbox{$\Vdash$}}}}
+\newcommand{\ver}{\Vdash}
+\newcommand{\inever}{\mid \! \mid \!\!>}
+\newcommand{\inefal}{< \! \! \mid \! \mid}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\SB}{\mathcal{S}^\mathcal{B}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\At}{\mathcal{A}^t}
+\newcommand{\ostar}{\circledast}
+\newcommand{\Fr}{\text{Fr}}
+\newcommand{\Pe}{\text{Pe}}
+
+
+\usepackage{bm}
+\usepackage{mathptmx}
+\usepackage{setspace}
+% --- APA CITATION SETUP ---
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+
+\singlespacing
+
+\title{Entrenchment Change in Truthmaker Semantics, and Beyond}
+\author{Shin JeongBean}
+\date{\today}
+\begin{document}
+\setlength{\parskip}{8pt}
+\setlength{\parindent}{1em}
+\maketitle
+
+\begin{abstract}
+This paper primarily develops a framework of belief change built on Fine's truthmaker semantics. A motivation is that epistemic agents may differ not only in what they believe but also in the lexicon they use and in how they interpret it. Thus, an agent is represented by its language, a truthmaker model interpreting that language, a verifier base (a finite set of states standing in for a belief base), and a function that determines which sentences it believes relative to its verifier base. Belief change is reconstructed in terms of two primitive operations of entrenchment change on an agent at a stage: augmentation adds a state verifying a sentence to its verifier base, and diminution removes one. Expansion, contraction, and revision are then defined as iterations of these operations, and are sensitive to hyperintensional rather than classical equivalence. I then compare the resulting operations with the postulates of AGM and of other frameworks, including base, iterated, and non-prioritized belief change, and identify where they agree and where they diverge.
+
+Finally, there are cases where the language or the model that represents the agent must change. I sketch operations for cases where the change explicitly concerns the language or the model, such as learning a new atomic sentence or coming to regard one sentence as containing or exactly entailing another. I leave for future work the question of when an agent should change its model rather than, or in addition to, its beliefs.
+\end{abstract}
+
+Sketch below
+
+\section{Materials from truthmaker Semantics}
+
+The following definitions are mainly from \citet{Fine2017-FINATO-3,Fine2017-FINATO-4}.
+
+
+\begin{definition}[Parthood Relation on $S$]
+$\sqsubseteq$ (part) is a binary relation on a set of states $S$ which conforms to the following three conditions: \par
+{\centering
+Reflexivity: for all $s \in S$, $s \sqsubseteq s$ \\
+Antisymmetry: for all $s, t \in S$, if $s \sqsubseteq t \ \& \ t \sqsubseteq s$, then $s = t$ \\
+Transitivity: for all $s, t, u \in S$, if $s \sqsubseteq t \ \& \ t \sqsubseteq u$, then $s \sqsubseteq u$ \\}
+\end{definition}
+\begin{definition}[Least Upper Bound]
+A state $s$ is an upper bound of $T \subseteq S$ iff $\forall t \! \in \! T \ t \sqsubseteq s$. \\
+A state $s$ is the least upper bound of $T$ iff $s$ is an upper bound of $T$, and it is part of any upper bound $s'$ of $T$. \\
+The least upper bound (sometimes called `fusion') of $T$ is denoted by $\bigsqcup T$, or $t_1 \sqcup t_2 \sqcup t_3 \dots$ for $T = \{t_1, t_2, t_3, \dots\}$.
+\end{definition}
+\begin{definition}[Greatest Lower Bound]
+    A state $s$ is a lower bound of $T \subseteq S$ iff $\forall t \! \in \! T \ s \sqsubseteq t$. \\
+    A state $s$ is the greatest lower bound of $T$ iff $s$ is the least upper bound of the set of all lower bounds of $T$. \\
+    The greatest lower bound of $T$ is denoted by $\bigsqcap T$, or $t_1 \sqcap t_2 \sqcap t_3 \dots$ for $T = \{t_1, t_2, t_3, \dots\}$.
+\end{definition}
+\begin{definition}[Null State and Full State]
+A state $s$ is null iff  $\forall s' \in S \ s \sqsubseteq s'$. The null state is denoted by ``$\Box$''.\\
+A state $s$ is full iff $\forall s' \in S \ s' \sqsubseteq s$. The full state is denoted by ``$\blacksquare$''.
+\end{definition}
+\begin{definition}[Overlap and Disjointness]
+A state $s$ overlaps with a state $t$, written $O(s, t)$, iff
+$\exists u \, (u \neq \Box \ \& \ u \sqsubseteq s \ \& \ u \sqsubseteq t)$. \\
+A state $s$ is disjoint from a state $t$, iff $\neg O(s, t)$.
+\end{definition}
+
+\begin{definition}[State Space]
+A state space is an ordered set $\langle S, \sqsubseteq \rangle$, where $S$ is a finite set of states and $\sqsubseteq$ is a binary relation on $S$, satisfying:\\
+
+{\centering
+Partial Order: $\sqsubseteq$ is reflexive, antisymmetric and transitive \\
+Complete: every $T \subseteq S$ has a least upper bound in $S$ \\
+Distributive: $\forall s, t_1, t_2, \dots \in S \ s \sqcap (t_1 \sqcup t_2 \sqcup \dots) = (s \sqcap t_1) \sqcup (s \sqcap t_2) \sqcup \dots$
+
+}
+\end{definition}
+
+\begin{observation} Note that:
+\begin{enumerate}
+    \item The least upper bound is unique (by antisymmetry).
+    \item By 1, the greatest lower bound is also unique.
+    \item If $s' \sqsubseteq s$, then $s' \sqcup s = s$ and $s' \sqcap s = s'$.
+    \item $\Box = \bigsqcup \varnothing = \bigsqcap S$ and $\blacksquare = \bigsqcup S$.
+\end{enumerate}
+\end{observation}
+
+The propositional language we will use throughout the paper is defined as follows:
+
+\begin{definition}[Propositional Language $\mathcal{L}$]
+    Let $\mathsf{At}$ be a finite set of atomic formulas. The language $\mathcal{L} = L(\mathsf{At})$ is generated by the following BNF:
+    \par
+    {\centering $\varphi$ ::= $\ \ p \ | \ \lnot \varphi \ | \ (\varphi \land \varphi) \ | \ (\varphi \lor \varphi)$ \par}
+    for any $p \in \mathsf{At}$.
+\end{definition}
+We also deploy standard conventions for bracketing and definitions for other boolean connectives. Notably, $(\varphi \supset \psi)$ is defined as $(\lnot \varphi \lor \psi)$.
+
+The \textit{truthmaker model}, intuitively, decides a pair of sets---the set of verifiers and the set of falsifiers---of states in a state space for each atomic formula. Given a model we can recursively define the verification and falsification condition for any formula in $\mathcal{L}$. Formally:
+
+\begin{definition}[Modalized State Space]
+    A modalized state space is a triple $\langle S, S^\Diamond, \sqsubseteq \rangle$ where $\langle S, \sqsubseteq \rangle$ is a state space and $S^\Diamond$ (set of all possible states) is a non-empty subset of $S$ such that, if $s \in S^\Diamond$ and $t \sqsubseteq s$, then $t \in S^\Diamond$ \citep[560]{Fine2017-FINTSP-2}.
+\end{definition}
+\begin{definition}[World-States]
+    Given a model $\bm{M}$, a state $w$ is a world-state iff $w \in S^\Diamond$ and
+    $\forall s \in S^\Diamond$, if $w \sqsubseteq s$ then $s = w$.
+    The set of world-states of $\bm{M}$ is denoted by $W(\bm{M})$.
+\end{definition}
+
+\begin{definition}[Model $\bm{M}$]
+    A model $\bm{M}$ is a quadruple $\langle S, S^\Diamond, \sqsubseteq, | \cdot  | \rangle$ where $\langle S, S^\Diamond, \sqsubseteq \rangle$ is a modalized state space, and $| \cdot |$ is a valuation function which takes every $p \in \mathsf{At}$ to a pair $\langle V, F \rangle$, where $V$ and $F$ are non-empty finite subsets of $S$ that conform to the following conditions: \par
+    {\centering
+    Exclusivity: $\forall v \! \in \! V \ \forall f \! \in \! F \ v \sqcup f \notin S^\Diamond$ \\
+    Exhaustivity: $\forall s \! \in \! S^\Diamond \, (\exists v \! \in \! V \ s \sqcup v \in S^\Diamond $ or $ \exists f \! \in \! F \ s \sqcup f \in S^\Diamond)$ \par}
+    Given $|p| = \langle V, F \rangle $, $|p|^+$ denotes the first component (i.e. $V$), and $|p|^-$ denotes the second component (i.e. $F$) (\citealp[562]{Fine2017-FINTSP-2}; see also \citealp[668]{Fine2017-FINATO-3}).
+\end{definition}
+
+\begin{observation}\label{obs:worlds} Note that:
+    \begin{enumerate}
+        \item In other worlds, $S^\Diamond = \{s: \exists w \in W(\bm{M}) \ (s \sqsubseteq w) \}$
+        \item Exhaustivity of $p$ is equivalent with $\forall w \in W(\bm{M})$ having a member of $|p|^+ \cup |p|^-$ as part.
+        \item If $W'$ is a non-empty subset of $W(\bm{M})$ and $S'^\Diamond = \{s : \exists w \in W' \ (s \sqsubseteq w)\}$, then $S'^\Diamond$ is a non-empty subset of $S^\Diamond$ closed under parts, and its world-states are exactly the members of $W'$.
+    \end{enumerate}
+\end{observation}
+
+Given a model $\bm{M}$, we define a basic notion of verification and falsification, that is, \textit{exact} verification $\ver$ and \textit{exact} falsification $\fal$:
+\begin{definition}[Exact Verification and Falsification for Formulas]
+Given a model $\bm{M} = \langle S, S^\Diamond, \sqsubseteq, | \cdot | \rangle$,
+    \begin{enumerate}[align=left]
+    \item[$(\text{atom})^+$] $s \ver p$ iff $s \in |p|^+$
+    \item[$(\text{atom})^-$] $s \fal p$ iff $s \in |p|^-$
+    \item[$(\text{negation})^+$] $s \ver \lnot \varphi$ iff $ s \fal \varphi$
+    \item[$(\text{negation})^-$] $s \fal \lnot \varphi$ iff $s \ver \varphi$
+    \item[$(\text{conjunction})^+$] $s \ver (\varphi \land \psi) $ iff $ \exists t, u \, (t \ver \varphi \ \& \ u \ver \psi \ \& \ s = t \sqcup u)$
+    \item[$(\text{conjunction})^-$] $s \fal (\varphi \land \psi) $ iff $ s \fal \varphi $ or $ s \fal \psi$
+    \item[$(\text{disjunction})^+$] $s \ver (\varphi \lor \psi) $ iff $ s \ver \varphi $ or $ s \ver \psi$
+    \item[$(\text{disjunction})^-$] $s \fal (\varphi \lor \psi) $ iff $ \exists t, u \, (t \fal \varphi \ \& \ u \fal \psi \ \& \ s = t \sqcup u)$ \citep[563]{Fine2017-FINTSP-2}.
+    \end{enumerate}
+\end{definition}
+
+Now we can define \textit{inexact verification} $\inever$ and \textit{inexact falsification} $\inefal$ as follows:
+\begin{definition}[Inexact Verification and Falsification for Formulas]
+Given a model $\bm{M} = \langle S, S^\Diamond, \sqsubseteq, | \cdot | \rangle$,
+    \begin{enumerate}[align=left]
+    \item[$(inexact)^+$] $s \inever \varphi $ iff $ \exists t \, (t \sqsubseteq s \ \& \ t \ver \varphi)$
+    \item[$(inexact)^-$] $s \inefal \varphi $ iff $ \exists t \, (t \sqsubseteq s \ \& \ t \fal \varphi)$ \citep[565]{Fine2017-FINTSP-2}.
+    \end{enumerate}
+\end{definition}
+
+Then we define the notion of \textit{subject matter}:
+\begin{definition}[Subject Matter]
+    Given a model $\bm{M} = \langle S, S^\Diamond, \sqsubseteq, | \cdot  | \rangle$, let $\mathcal{V}(\varphi)$ denote the set of all exact verifiers of $\varphi$; and $\mathcal{F}(\varphi)$ denote the set of all exact falsifiers of $\varphi$. \par
+    The subject matter of $\varphi$, $sm(\varphi)$, is the state $\bigsqcup \mathcal{V}(\varphi) \sqcup \bigsqcup \mathcal{F}(\varphi)$ \citep[697--8]{Fine2017-FINATO-4}.\footnote{
+        The standard definition of subject matter is in terms of \textit{propositions} defined in terms of states: a \textit{bilateral proposition} $P$ is defined as $\langle P^+, P^- \rangle$ where $P^+$ and $P^-$ contain its verifiers and falsifiers respectively. Then the subject matter of $P$ is either the pair $\langle \bigsqcup P^+, \bigsqcup P^- \rangle$ (\textit{differentiated subject matter}) or the fusion of $\bigsqcup P^+$ and $\bigsqcup P^-$ (\textit{comprehensive subject matter}). I intentionally deviated from the standard definition, since for the project of this paper a commitment to the theory of truthmaker content is not required. The preference for the comprehensive over the differentiated subject matter in epistemic settings follows \citet{Jago2024-JAGBIT}.
+    }
+\end{definition}
+
+Some notions below would be useful:
+
+\begin{definition}[Conjunctive and Disjunctive Part]
+Let $T, U \subseteq S$ be non-empty. \\
+$T$ is a conjunctive part of $U$ ($U$ contains $T$), written $T \leq_c U$, iff
+$\forall u \in U \ \exists t \in T \ (t \sqsubseteq u)$ and
+$\forall t \in T \ \exists u \in U \ (t \sqsubseteq u)$. \\
+$T$ is a disjunctive part of $U$ ($T$ entails $U$), written $T \leq_d U$, iff
+$T \subseteq U$ \citep[649]{Fine2017-FINATO-3}.
+\end{definition}
+
+We write $\varphi \rightarrow \psi$ and $\varphi \Rightarrow \psi$ for relations between formulas in a model, not for connectives of $\mathcal{L}$; the notation follows \citet[201--202]{Fine2016-FINAC-2}.
+
+\begin{definition}[Containment]
+$\varphi$ contains $\psi$ in $\bm{M}$, written $\varphi \rightarrow \psi$, iff
+(i) $\mathcal{V}(\psi) \leq_c \mathcal{V}(\varphi)$ and
+(ii) $\mathcal{F}(\psi) \leq_d \mathcal{F}(\varphi)$ (\citealp[651]{Fine2017-FINATO-3}; see also \citealp{Fine2017-FINATO-4}).
+\end{definition}
+
+\begin{definition}[Exact Entailment]
+$\varphi$ exactly entails $\psi$ in $\bm{M}$, written $\varphi \Rightarrow \psi$, iff
+(i) $\mathcal{V}(\varphi) \leq_d \mathcal{V}(\psi)$ and
+(ii) $\mathcal{F}(\varphi) \leq_c \mathcal{F}(\psi)$ (\citealp[651]{Fine2017-FINATO-3}; see also \citealp{Fine2019-FINLFE-5}).
+\end{definition}
+
+\begin{observation} Note that: 
+    \begin{itemize}
+        \item $\varphi \land \psi \rightarrow \varphi$; and
+        \item $\varphi \Rightarrow \varphi \lor \psi$.
+    \end{itemize}
+    
+\end{observation}
+
+\begin{definition}[Ground]
+Let $\varphi, \varphi_1, \dots, \varphi_n, \psi \in \mathcal{L}$ with $n \geq 1$. In $\bm{M}$: \\
+$\varphi_1, \dots, \varphi_n$ weakly fully ground $\psi$, written
+$\varphi_1, \dots, \varphi_n \leq \psi$, iff
+$\varphi_1 \land \dots \land \varphi_n \Rightarrow \psi$. \\
+$\varphi$ weakly partially grounds $\psi$, written $\varphi \preceq \psi$, iff
+there are formulas $\chi_1, \dots, \chi_m$ ($m \geq 0$) such that
+$\varphi, \chi_1, \dots, \chi_m \leq \psi$. \\
+$\varphi_1, \dots, \varphi_n$ strictly fully ground $\psi$, written
+$\varphi_1, \dots, \varphi_n < \psi$, iff $\varphi_1, \dots, \varphi_n \leq \psi$
+and $\psi \not\preceq \varphi_i$ for each $i$. \\
+$\varphi$ strictly partially grounds $\psi$, written $\varphi \prec \psi$, iff
+$\varphi \preceq \psi$ and $\psi \not\preceq \varphi$ (\citealp[9]{Fine2012-FINTPL-2}; cf.\ \citealp[700--701]{Fine2017-FINATO-4}).
+\end{definition}
+
+\section{Agent, verifier base, and entrenchment}
+
+Informally, a modelled epistemic agent (``agent'' below) will be assigned a verifier base instead of a belief base. 
+
+\begin{definition}[Verifier Base]
+    Given a model $\bm{M}$, a verifier base $\SB$ is a finite set where $\SB \subseteq S$.
+\end{definition}
+
+If we dropped the finiteness condition on $S$, we additionally add that $\SB$ is a \textit{finite} subset of $S$. 
+
+A decision function $\Delta$ decide what sentences is included in the agent's belief state. An agent can be modelled simply with the language it speaks, the model it uses to interpret the language, its verifier base, its decision function, and its stage:
+
+\begin{definition}[Agent at a stage]
+    An agent at a stage $t$, or simply agent, $\At$ is a 5-tuple $\langle \mathcal{L}, \bm{M}, \SB, \Delta, t \rangle$, where $\mathcal{L}$ is a language, $\bm{M}$ is a model, $\SB$ is a verifier base, $\Delta$ is a decision function $(\Delta:  \mathcal{P}(S) \to \mathcal{P}(\mathcal{L}))$, and $t$ is a natural number (by natural number I include 0). \\
+    Given $\At$, its belief base $\B(\At) = \Delta (\SB)$. \\
+    The belief set $\K(\At) = \{\varphi \in \mathcal{L}: \exists \psi \in \B(\At) ((\psi \rightarrow \varphi) \lor (\psi \Rightarrow \varphi))\}$
+\end{definition}
+
+For simplicity, we assume the $\Delta$ to be fixed for an agent. We come back with the problem of how $\mathcal{L}$ and $\bm{M}$ change in the final section, with only rudimentary ideas. Until then we also assume $\mathcal{L}$ and $\bm{M}$ are fixed.
+
+Here we first focus on an utterly simple kind of decision functions called \textit{inexact weighing}; we will discuss some refinements later. One important characteristic of inexact weighing is that it gives $\B(\At) = \K(\At)$.
+
+Weighing decision functions, Informally, simply count how many verifiers and falsifiers are there in the verifier base. For some threshold $n \geq 1$ and a sentence $\varphi$, if there are $n$ more verifiers than falsifiers in the verifier base, that is, if $E(\varphi) \geq n$, the decision function include $\varphi$; it does not include $\varphi$ otherwise. Below we assume the threshold to be 1; but one may adjust the value for a more ``prudent'' agent.
+
+\begin{definition}[Inxact Support, Resistence, and Entrenchment]
+    Given a model $\bm{M}$, for $T \subseteq S$, the inexact support and exact resistance $T$ gives to a sentence $\varphi$ is defined as a cardinal, such that: 
+    \begin{itemize}[align=left]
+        \item[(inexact support)] $S_I(T, \varphi) = \text{card}\{\sigma \in T: \sigma \inever \varphi\}$
+        \item[(inexact resistance)] $R_I(T, \varphi) = \text{card}\{\sigma \in T: \sigma \inefal \varphi\}$
+    \end{itemize}
+    Observe that since we define $S$ to be finite, exact support and resistance would be a natural number. Thus we can define exact entrenchment simply as:
+    \begin{itemize}[align=left]
+        \item[(inexact entrenchment)] $E_I(T, \varphi) = S_I(T, \varphi) - R_I(T, \varphi)$
+    \end{itemize}
+    where $-$ is an arithmetic subtraction. 
+\end{definition}
+
+As we have two notions of entrenchment, we have two different weighing decision functions:
+
+\begin{definition}[Inexact Weighing]
+    Given a model $\bm{M}$, for $T \subseteq S$:
+    \begin{itemize}[align=left]
+        \item[(inexact weighing)] $\Delta_{IW} (T) = \{\varphi: E_I(T, \varphi) \geq 1\}$
+    \end{itemize}
+    An agent with inexact weighing at stage $t$ is denoted by $\At_{IW}$. 
+\end{definition}
+
+
+\begin{observation} Note that:
+    \begin{enumerate}
+        \item $\B(\At)$ is empty or infinite; yet if we speak of \textit{propositions} \citep{Fine2017-FINATO-3}, propositions expressed by the sentences in $\B(\At)$ are always finite.
+        \item $\K(\At)$ is not generally closed under classical consequence.  
+        \item Any instances of $\{\varphi, \lnot \varphi \}$ or $\{\varphi \land \lnot \varphi\}$ cannot be a subset of a belief base of $\At_{IW}$. 
+        \item $\At_{IW}$ admits a belief base which includes a disjunction without either of its disjuncts; in fact, it admits even $\{\varphi \lor \psi, \lnot \varphi, \lnot \psi \}$. 
+        \item Among the postulates for entrenchment in \citet{gardenfors1988revisions}, \textit{transitivity} and analogues of \textit{dominance} and \textit{conjunctiveness} holds for inexact entrenchment. \textit{Minimality} and \textit{maximality} is discarded; but we instead have a definite integer for the entrenchment of each sentence. \\
+        Let $\leqslant$ be a binary relation for ``is less than or equal to'': 
+        
+            {\centering Transitivity: if $E_I(T, \varphi) \leqslant E_I(T, \psi)$ and $E_I(T, \psi) \leqslant E_I(T, \chi)$, then $E(T, \varphi) \leqslant E_I(T, \chi)$ \\
+            Entailment Dominance: if $\varphi \Rightarrow \psi$, then $E_I(T, \varphi) \leqslant E_I(T, \psi)$ \\
+            Containment Dominance: if $\varphi \rightarrow \psi$, then $E_I(T, \varphi) \leqslant E_I(T, \psi)$
+
+            }
+        Containment dominance is philosophically motivated by the observation that $\varphi$ is at least as strong claim as $\varphi \lor \psi$. Note that entailment dominance also yields that if $\varphi$ is a full (exact or strict) ground of $\psi$, then $E_I(T, \varphi) \leqslant E_I(T, \psi)$. Philosophical motivation for this can be found in \citet{Fine2017-FINNM-2}. Containment dominance is philosophically motivated by the observation that $\varphi \land \psi$ is at least as strong claim as either of $\varphi$ or $\psi$. 
+        \item Ramsey test, in terms of material conditional fails for $\At_{EW}$. However, it passes the following analogues of Ramsey test:
+        
+            {\centering Containment Ramsey Test: if $\varphi \in \K(\At_{IW})$ and $\varphi \rightarrow \psi$ in $\bm{M}$, then $\psi \in \K(\At_{IW})$. \\
+            Entailment Ramsey Test: if $\varphi \in \K(\At)_{IW}$ and $\varphi \Rightarrow \psi$ in $\bm{M}$, then $\psi \in \K(\At_{IW})$.
+
+            }
+        \item ......
+    \end{enumerate}
+\end{observation}
+
+
+\section{Operations of pure entrenchment change}
+
+We will first define augmentation and diminution. Intuitively, these are operations with sentences to a belief base which adds or subtracts the entrenchment of the sentence. This is achieved by adding or subtracting a state to the verifier base. Traditional operations: expansion, contraction, and revision, would be defined as an iteration of the previous two operations. 
+
+But it should be specified which state to add or subtract. For augmentation, we add one of the \textit{least fresh} state to the verifier base; and for diminution, we subtract the \textit{most peripheral} state on the verifier base.
+
+We first define \textit{parameteric states}: 
+
+\begin{definition}[Parametric States]
+    Given a language $\mathcal{L}$ and a model $\bm{M}$, the set of parametric states $P \subset S$ is defined as $\{\sigma: \exists p \in \mathsf{At} (\sigma \ver p \lor \sigma \fal p)\}$.  
+\end{definition}
+Parametric states are \textit{not} ``atomic''.
+
+\begin{remark}
+    We defined $S$, $\mathsf{At}$ to be finite. This is a reasonable definition for model revision, but it is not necessary for current focus on belief revision. What is only strictly required for belief revision is that $\SB$ is finite. 
+
+    If the finiteness condition for $S$ is dropped, one might instead impose a weaker condition for $|\cdot|$: both $|p|^+$ and $|p|^-$ are finite subset of $S$ which satisfies \dots. However, even this, is dispensible for belief revision only. 
+\end{remark}
+
+Now we can define freshness and peripherality: 
+
+\begin{definition}[Freshness and Peripherality]
+    Given a model $\bm{M}$, for $T \subset S$, $\sigma \in T$, $\tau \in (S \setminus T)$: \\
+    Freshness of $\tau$ to $T$, written $\text{Fr}(T, \tau) = \text{card}( P \cap (\{\upsilon: \upsilon \sqsubseteq \bigsqcup (T \cup \{\tau\})\} \setminus \{\upsilon: \upsilon \sqsubseteq \bigsqcup T\}))$; \\
+    Peripherality of $\sigma$ on $T$, written $\text{Pe}(T, \sigma) = \text{Fr}(T \setminus \{\sigma\}, \sigma)$. 
+
+\end{definition}
+
+\begin{definition}[The Least Fresh and the Most Peripheral] Given a model $\bm{M}$, for $T \subset S$, $\sigma \in T$, $\tau \in (S \setminus T)$: \\
+    $\tau$ is the least fresh state to $T$, written $\text{LF}(T, \tau)$, iff $\forall \upsilon \in (S \setminus T) (\text{Fr}(T, \tau) \leqslant \text{Fr}(T, \upsilon))$; \\
+    $\sigma$ is the most peripheral state on $T$, written $\text{MP}(T, \sigma)$, iff $\forall \upsilon \in T \text{Pe}(T, \upsilon) \leqslant \text{Pe}(T, \sigma)$.
+
+\end{definition}
+
+% Note: unlike the AGM selection function, which picks a non-empty SUBSET of
+% remainders, this gamma picks a single element. Since S is finite and fixed,
+% one gamma serves every verifier base, so no new selection mechanism is needed
+% after a change (cf. Ferme & Hansson 2018, Sec. 7.3).
+
+We also define \textit{augmentable states} and \textit{diminishable states}:
+
+\begin{definition}[Inexact Augmentable and Diminishble states, for $\A_{IW}$]
+    Given a model $\bm{M}$, for $T \subseteq S$ and $\varphi \in \mathcal{L}$:
+    \begin{itemize}[align=left]
+        \item[(inexact augmentable state)] $\text{Aug}_I(T, \varphi, \sigma)$ iff $\sigma \in (S \setminus T) \ \&\ \sigma \inever \varphi \ \& \ \neg(\sigma \inefal \varphi)$
+        \item[(inexact diminishable state)] $\text{Dim}_I(T, \varphi, \sigma)$ iff $\sigma \in T \ \&\ \sigma \inever \varphi \ \& \ \neg(\sigma \inefal \varphi)$
+    \end{itemize}
+\end{definition}
+
+\begin{definition}[The Least Fresh and the Most Peripheral, inexactly relative to $\varphi$]
+    Given a model $\bm{M}$, for $T \subseteq S$ and $\varphi \in \mathcal{L}$:
+    \begin{itemize}[align=left]
+        \item[] $\text{LF}_I(T, \varphi, \sigma)$ iff $\text{Aug}_I(T, \varphi, \sigma) \ \& \ \forall \upsilon (\text{Aug}_I(T, \varphi, \upsilon) \supset \Fr(T, \sigma) \leqslant \Fr(T, \upsilon))$
+        \item[] $\text{MP}_I(T, \varphi, \sigma)$ iff $\text{Dim}_I(T, \varphi, \sigma) \ \& \ \forall \upsilon (\text{Dim}_I(T, \varphi, \upsilon) \supset \Pe(T, \upsilon) \leqslant \Pe(T, \sigma))$
+    \end{itemize}    
+\end{definition}
+% Then use \gamma(\text{LF}_I(T, \varphi)) and \gamma(\text{MP}_I(T, \varphi))
+% in the definition of \#_I and \circ_I.
+For present purpose, we simply posit a selection function. We defer the consideration on selection functions to the following sections.
+
+\begin{definition}[Selection Function]
+    A selection function on $S$ is a function $\gamma : \mathcal{P}(S) \setminus \{\varnothing\} \to S$ such that $\gamma(U) \in U$ for every non-empty $U \subseteq S$.
+\end{definition}
+
+\begin{definition}[Inexact Augmentation and Diminution]
+    Given a model $\bm{M}$, a selection function $\gamma$ on $S$, for $T \subseteq S$, and $\varphi \in \mathcal{L}$:
+    \begin{itemize}[align=left]
+        \item[(augmentation)] $T \ \#_I \ \varphi =
+        \begin{cases}
+            T \cup \{\gamma(\{\sigma: \text{LF}_I(T, \varphi, \sigma)\})\} &
+             \text{if } \exists \sigma \in S  \ \text{LF}_I(T, \phi, \sigma) \\
+            T & \text{otherwise}
+        \end{cases}$
+        \item[(diminution)] $T \circ_I \varphi =
+        \begin{cases}
+            T \setminus \{\gamma(\{\sigma: \text{MP}_I(T, \varphi, \sigma)\})\} &
+             \text{if } \exists \sigma \in S \ \text{MP}_I(T, \phi, \sigma)  \\
+            T & \text{otherwise}
+        \end{cases}$
+    \end{itemize}
+\end{definition}
+
+\begin{observation} Note that:
+    \begin{enumerate}
+        \item If $\exists \sigma \in S \ \text{LF}_I(T, \varphi, \sigma)$, then $E_I(T \ \#_I \ \varphi, \varphi) = E_I(T, \varphi) + 1$; $E_I(T \ \#_I \ \varphi, \lnot \varphi) = E_I(T, \lnot \varphi) - 1$.
+        \item If $\exists \sigma \in S \ \text{MP}_I(T, \varphi, \sigma)$, then $E_I(T \circ_I \varphi, \varphi) = E_I(T, \varphi) - 1$; $E_I(T \circ_I \varphi, \lnot \varphi) = E_I(T, \lnot \varphi) + 1$
+    \end{enumerate}
+\end{observation}
+
+
+Finally, we can now define augmentation and diminution on $\At_{IW}$: 
+\begin{definition}[Augmentation and Diminution on $\At_{IW}$]
+    Given an agent $\At_{IW} = \langle \mathcal{L}, \bm{M}, \SB, \Delta_{IW}, t \rangle$, for $\varphi \in \mathcal{L}$:
+    \begin{itemize}[align=left]
+    \item[(augmentation)] $\At_{IW} \ \# \ \varphi = \langle \mathcal{L}, \bm{M}, (\SB \ \#_I \ \varphi), \Delta_{IW}, (t+1) \rangle$
+    \item[(diminution)] $\At_{IW} \circ \varphi = \langle \mathcal{L}, \bm{M}, (\SB \circ_I \varphi), \Delta_{IW}, (t+1) \rangle$
+    \end{itemize}
+\end{definition}
+
+\begin{observation} Note that:
+    \begin{enumerate}
+        \item Let us call augmentation $\At \ \# \ \varphi$ vacuous iff $\At \ \# \varphi = \langle \mathcal{L}, \bm{M}, \SB, \Delta, (t+1) \rangle$; and diminution $\At \circ \varphi$ vacuous iff $\At \circ_I \varphi = \langle \mathcal{L}, \bm{M}, \SB, \Delta, (t+1) \rangle$. Then, both $\At_{IW} \ \# \ (\varphi \land \lnot \varphi)$ and $\At_{IW} \circ \varphi (\land \lnot \varphi)$ will always be vacuous.
+        \item ......
+    \end{enumerate}
+\end{observation}
+
+
+\section{Pure belief change as iterated entrenchment change}
+
+Augmentation and diminution are entrenchment change operations. Belief change operations --- expansion, contraction, and revision --- are defined via iterated entrenchment change operations.
+
+\begin{definition}[Iterated Augmentation and Diminution]
+    For an agent $\At$, a natural number $n$, and $\varphi \in \mathcal{L}$:
+    \begin{itemize}[align=left]
+        \item[] $\At \ \#^0 \ \varphi = \At$, and $\At \#^{n+1} \varphi = (\At \ \#^n \ \varphi) \ \# \ \varphi$
+        \item[] $\At \circ^0 \varphi = \At$, and $\At \circ^{n+1} \varphi = (\At \circ^n \varphi) \circ \varphi$
+    \end{itemize}
+    We write $\SB_n$ for the verifier base of $\A^{t+n} = \langle \mathcal{L}, \bm{M}, \SB_n, \Delta, (t+n) \rangle$
+\end{definition}
+
+\begin{definition}[Expansion and Contraction on $\At_{IW}$] Given $\At_{IW}$ and $\varphi \in \mathcal{L}$:
+    \begin{itemize}[align=left]
+        \item[(expansion)] $\At_{IW} \oplus \varphi = \At_{IW} \ \#^{n} \ \varphi$ \\ where $n$ is the least natural number such that either $\varphi \in \K(\At_{IW} \ \#^n \ \varphi)$ or $\SB_{n+1} = \SB_n$; and
+        \item[(contraction)] $\At_{IW} \ominus \varphi = \At_{IW} \circ^{n} \varphi$ \\ where $n$ is the least natural number such that $\varphi \notin \K(\At_{IW} \circ^n \varphi)$
+    \end{itemize}
+\end{definition}
+
+\begin{observation}Note that:
+    \begin{enumerate}
+        \item Let us say a belief change operation with $\varphi$ successes if the resulting agent is attributed a belief set that incudes $\varphi$. Contraction always success: $\varphi \notin \K(\At_{IW} \ominus \varphi)$. By contrast, expansion does not always success.
+    \end{enumerate}
+\end{observation}
+
+\begin{definition}[Revision]
+    For an agent $\At$, a natural number $n$, and $\varphi \in \mathcal{L}$, let $\A^{t*n}$ is defined as:
+    \begin{itemize}[align=left]
+        \item[] $\A^{t*0} = \At$
+        \item[] $\A^{t*(2k+1)} = \A^{t*2k} \circ \lnot\varphi$
+        \item[] $\A^{t*(2k+2)} = \A^{t*(2k+1)} \ \# \ \varphi$
+    \end{itemize}
+    Then $\At_{IW} * \varphi = \A^{t*n}_{IW}$, where $n$ is the least natural number such that either $\varphi \in \K(\A^{t*n}_{IW})$ or $\SB_{n+2} = \SB_n$.
+\end{definition}
+
+\begin{observation}Note that:
+    \begin{enumerate}
+        \item Revision does not always success: consider revising with $\varphi \land \lnot \varphi$. 
+        \item $\A^{t*(2k+2)}$ never adds a state that is subtracted in $\A^{t*(2k+1)}$ from $\A^{t*(2k)}$; and $\A^{t*(2k+3)}$ never subtract the state that is added to $\A^{t*(2k+2)}$ from $\A^{t*(2k+1)}$. Hence $\SB_{n+2} = \SB_n$ iff both $ \A^{t*n} \circ \lnot\varphi$ and $\A^{t*n} \ \# \ \varphi$ are vacuous.
+        \item ......
+    \end{enumerate}
+\end{observation}
+    
+In the following observations, we assume $\varphi, \psi \in \mathcal{L}$, $\mathsf{At} = \{p, q, r\}$ where the subject matter of atomic sentences are pairwise disjoint. $v_p, v_p', \dots$ and $f_p, f_p', \dots$ are distinct exact verifiers and falsifiers of $p \in \mathsf{At}$ respectively, and no fusion of two or more distinct parametric states is itself parametric.
+
+
+\begin{observation}[AGM Postulates for Expansion]Note that among the AGM postulates for expansion \citep[49--51]{Gardenfors1988-GRDKIF}: 
+    \begin{enumerate}
+        \item An analogue of closure --- $(K^+ 1)$ --- holds: $\At_{IW} \oplus \varphi$ is an agent at a stage; 
+        \item An analogue of success --- $(K^+ 2)$ --- fails: not necessarily $\phi \in \K(\At_{IW} \oplus \varphi)$; 
+        \item An analogue of inclusion --- $(K^+ 3)$ --- fails: not necessarily $\K(\At_{IW}) \subseteq \K(\At_{IW} \oplus \varphi)$. Counterexample: given $\SB = \{v_q, v_q', f_q \sqcup v_r\}$ and a $\gamma$ that selects $v_p \sqcup f_q$, $q \in \K(\At_{IW})$ but $q \notin \K(\At_{IW} \oplus p)$.
+        \item An analogue of vacuity --- $(K^+ 4)$ --- holds: if $\varphi \in \K(\At_{IW})$, then $\K(\At_{IW}) = \K(\At_{IW} \oplus \varphi)$;
+        \item An analogue of monotonicity --- $(K^+ 5)$ --- fails: not necessarily, if $\K(\At_{IW}) \subseteq \K(\A^{t'}_{IW})$, then $\K(\At_{IW} \oplus \varphi) \subseteq \K(\A^{t'}_{IW} \oplus \varphi)$. This is immediate from the failure of inclusion.
+    \end{enumerate}
+\end{observation}
+
+% Expansion (Alchourron et al., 1985, p. 510): defined, not postulated
+\begin{observation}[AGM Postulates for Contraction]Note that among the AGM postulates for contraction \citep[513--15]{Alchourron1985-ALCOTL-2}: 
+    \begin{enumerate}
+        \item An analogue of closure --- $(\mathbin{\dot{-}} 1)$ --- holds: $\At_{IW} \ominus \varphi$ is an agent at a stage; 
+        \item An analogue of inclusion --- $(\mathbin{\dot{-}} 2)$ --- fails: not necessarily $\K(\At_{IW} \ominus \varphi) \subseteq \K(\At_{IW})$. Counterexample: given $\SB = \{v_p, f_p \sqcup v_q\}$ and any $\gamma$, $p \notin \K(\At_{IW})$ but $p \in \K(\At_{IW} \ominus q)$.
+        \item An analogue of vacuity --- $(\mathbin{\dot{-}} 3)$ --- holds: if $\varphi \notin \K(\At_{IW})$, then $\K(\At_{IW})= \K(\At_{IW} \ominus \varphi)$;
+        \item An analogue of success --- $(\mathbin{\dot{-}} 4)$ --- holds: $\varphi \notin \K(\At_{IW} \ominus \varphi)$; 
+        \item An analogue of preservation --- $(\mathbin{\dot{-}} 5)$ --- holds: if $\varphi \Leftrightarrow \psi$, then $\K(\At_{IW} \ominus \varphi) = \K(\At_{IW} \ominus \psi)$. Preservation for expansion and revision also holds: if $\varphi \Leftrightarrow \psi$, then $\K(\At_{IW} \oplus \varphi) = \K(\At_{IW} \oplus \psi)$ and $\K(\At_{IW} * \varphi) = \K(\At_{IW} * \psi)$. Also for $\leftrightarrow$;
+        \item An analogue of recovery --- $(\mathbin{\dot{-}} 6)$ --- fails: not necessarily $\K(\At_{IW}) \subseteq \K(\At_{IW} \ominus \varphi \oplus \varphi)$. Counterexample: given $\SB = \{v_p \sqcup v_q\}$, $q \in \K(\At_{IW})$ but $q \notin \K((\At_{IW} \ominus p) \oplus p)$, since $v_p$ is necessarily less fresh than $v_p \sqcup v_q$ to $\varnothing$.
+        \item An analogue of conjunctive overlap --- $(\mathbin{\dot{-}} 7)$ --- fails: not necessarily $\K(\At_{IW} \ominus \varphi) \cap \K(\At_{IW} \ominus) \subseteq \K(\At_{IW} \ominus \varphi \land \psi)$. Counterexample: 
+        given $\SB = \{v_p \sqcup f_r, \ v_q \sqcup f_r, \ v_p' \sqcup v_q', \ v_r, \ v_r'\}$, 
+        $r \in \K(\At_{IW} \ominus p) \cap \K(\At_{IW} \ominus q)$ but $r \notin \K(\At_{IW} \ominus (p \land q))$.
+        \item An analogue of conjunctive inclusion --- $(\mathbin{\dot{-}} 8)$ --- fails: not necessarily $\K(\At_{IW} \ominus \varphi \land \psi) \subseteq \K(\At_{IW} \ominus \varphi)$. Counterexample: given $\SB = \{v_p, v_p \sqcup v_q\}$, $p \notin \K(\At_{IW} \ominus p)$ but $p \in \K(\At_{IW} \ominus p \land q)$
+        \item But another analogue of conjunctive inclusion seem to hold (conjecture, no proof yet): if $\varphi \notin \K(\At_{IW} \ominus (\varphi \land \psi))$, $\K(\At_{IW} \ominus \varphi \land \psi) \subseteq \K(\At_{IW} \ominus \varphi)$; even $\At_{IW} \ominus (\varphi \land \psi) = \At_{IW} \ominus \varphi$ seems plausible.
+    \end{enumerate}
+\end{observation}
+
+
+Revision here is radically different from that of AGM.
+
+\begin{observation}[AGM Postulates for Revision]Note that among the AGM postulates for revision \citep[513--15]{Alchourron1985-ALCOTL-2}
+    \begin{enumerate}
+        \item An analogue of closure --- $(\dotplus 1)$ --- holds: $\At_{IW} \ast \varphi$ is an agent at a stage;
+        \item An analogue of success --- $(\dotplus 2)$ --- fails: not necessarily $\varphi \in \K(\At_{IW} \ast \varphi)$. Counterexample: $p \land \lnot p \notin \K(\At_{IW} \ast (p \land \lnot p))$;
+        \item An analogue of inclusion and vacuity --- $(\dotplus 3)$ --- fails: not necessarily, if $\lnot \varphi \notin \K(\At_{IW})$, then $\K(\At_{IW} \ast \varphi) = \K(\At_{IW} \oplus \varphi)$. In fact, either direction of inclusion fails:
+        \begin{enumerate}
+            \item Not necessarily $\K(\At_{IW} \oplus \varphi) \subseteq \K(\At_{IW} \ast \varphi)$. Counterexample: given $\SB = \{f_p \sqcup v_q, \ v_p\}$, $\lnot p \notin \K(\At_{IW})$ and $q \in \K(\At_{IW} \oplus p)$, but $q \notin \K(\At_{IW} \ast p)$. Revision first subtracts $f_p \sqcup v_q$, whereas expansion adds $v_p \sqcup v_q$.
+            \item Not necessarily $\K(\At_{IW} \ast \varphi) \subseteq \K(\At_{IW} \oplus \varphi)$. Counterexample: given $\SB = \{f_p \sqcup f_q, \ v_q, \ v_p\}$ and a $\gamma$ that does not select $v_p \sqcup v_q$, $\lnot p \notin \K(\At_{IW})$ and $q \in \K(\At_{IW} \ast p)$, but $q \notin \K(\At_{IW} \oplus p)$.
+        \end{enumerate}
+        But if we switch the order of augmentation and diminution, we obtain inclusion and vacuity.
+        \item An analogue of consistency --- $(\dotplus 4)$ --- fails: not necessarily, if $\lnot \varphi \notin \text{Cn}(\varnothing)$, $\K(\At_{IW} * \varphi)$ is classically consistent. Immediate from observation 2.1, 4.
+        \item Extensionality --- $(\dotplus 5)$ --- trivially fails; but instead we have hyperintensionality: see observation 4.4, 5.
+        \item An analogue of $(\dotplus 6)$ fails: not necessarily $\K(\At_{IW} \ast \varphi) \cap \K(\At_{IW}) = \K(\At_{IW} \ominus \lnot \varphi)$. Counterexample: given $\SB = \{f_p \sqcup v_q, \ v_p\}$ and any $\gamma$, $\lnot p \notin \K(\At_{IW})$, so $\At_{IW} \ominus \lnot p = \At_{IW}$ and $q \in \K(\At_{IW} \ominus \lnot p)$; but $q \notin \K(\At_{IW} \ast p)$;
+        \item An analogue of superexpansion --- $(\dotplus 7)$ --- fails: not necessarily $\K(\At_{IW} \ast (\varphi \land \psi)) \subseteq \K((\At_{IW} \ast \varphi) \oplus \psi)$. Counterexample: given $\SB = \{f_q \sqcup f_r, \ v_r\}$ and a $\gamma$ selects $v_p \sqcup v_q$ upon expanding with $p \land q$ and selects $v_p$ and $v_q$ upon expanding with $p$ and $q$ respectively, $r \in \K(\At_{IW} \ast (p \land q))$ but $r \notin \K((\At_{IW} \ast p) \oplus q)$. Revision with $p \land q$ subtracts $f_q \sqcup f_r$, since it inexactly verifies $\lnot (p \land q)$; neither revision with $p$ nor expansion with $q$ subtracts it;
+        \item An analogue of subexpansion --- $(\dotplus 8)$ --- fails: not necessarily, if $\lnot \psi \notin \K(\At_{IW} \ast \varphi)$, then $\K((\At_{IW} \ast \varphi) \oplus \psi) \subseteq \K(\At_{IW} \ast (\varphi \land \psi))$. Counterexample: given $\SB = \{f_q \sqcup v_r, \ v_q\}$ and any $\gamma$ such that $\lnot q \notin \K(\At_{IW} \ast p)$, $r \in \K((\At_{IW} \ast p) \oplus q)$ but $r \notin \K(\At_{IW} \ast (p \land q))$. 
+    \end{enumerate}
+\end{observation}
+
+For other frameworks: ......
+
+\section{Postulates for Expansion, Contraction, Revision on $\At_{IW}$}
+
+TBD (maybe I cannot come up with one. Then section 5 will contain more comparison with other frameworks).
+
+\section{Considerations on $\gamma$}
+
+TBD
+
+\section{Considerations on $\Delta$}
+
+TBD
+
+\section{Rudimentary ideas for model change}
+
+There are obvious cases where we need model change instead of belief change:
+
+\begin{enumerate}
+    \item An agent learns a new atomic sentence which was not in its $\mathcal{L}$, or (deliberately) forgets an atomic sentence.
+    \item An agent ``expands'', ``contracts'', or ``revises'' with the subject matter of $\varphi \in \mathcal{L}$, especially whether $\varphi$ overlaps or is disjoint with $\psi \in \mathcal{L}$;
+    \item An agent ``expands'', ``contracts'', or ``revises'' with $\varphi \rightarrow \psi$, $\varphi \Rightarrow \psi$, or $\varphi$ grounds (in any sense) $\psi$. 
+\end{enumerate}
+
+But there are nonobvious cases where we might sometimes favor model change instead of belief change, or perhaps both change:
+
+\begin{enumerate}
+    \item When an agent is asked to expand, contract, or revise with a sentence which result in too much change in its verifier base;
+    \item When an agent detects unexpected inconsistency with some other rational agent's belief (philosophical motivation can be found in \citet{Davidson1986-DAVAND});
+    \item When an agent detects unexpected inconsistency of the belief set of itself;
+    \item ......
+\end{enumerate}
+
+Here we only work on operations for obvious cases. Non-obvious cases are left for future works.
+
+
+First, we define \textit{learning}, \textit{forgetting} and \textit{reinterpretation}:
+
+\subsection{Language change}
+
+
+\begin{definition}[Learning] Given an agent $\At$, \\
+    Let $N = \{\Box, \sigma, \tau, \sigma \sqcup \tau\}$, and $\text{NS} = \langle N, \sqsubseteq^{NS} \rangle$ is a state space which $\Box \sqsubseteq \sigma \sqsubseteq \sigma \sqcup \tau$, $\Box \sqsubseteq \tau \sqsubseteq \sigma \sqcup \tau$ but $\lnot O(\sigma, \tau)$; and $S \cap \{\Box, \sigma, \tau, \sigma \sqcup \tau\} = \{\Box\}.$ \\
+    If $p \notin \mathsf{At}$, learning $p$ on $\At$, written $\At \boxplus p = \langle L(\mathsf{At} \cup \{p\}), \bm{M}', \SB, \Delta, t+1\rangle$, where $\bm{M}^{\boxplus p} = \langle S', S'^\Diamond, \sqsubseteq', |\cdot|' \rangle$ such that:
+        \begin{itemize}
+            \item $S' = \{s \sqcup \upsilon: s \in S \ \& \ \upsilon \in N\}$;
+            \item $t \sqsubseteq' u$ iff $t = s_1 \sqcup \upsilon_1$ and $u = s_2 \sqcup \upsilon_2$ where $s \in S$ and $\upsilon \in N$, and $s_1 \sqsubseteq s_2$ and $\upsilon_1 \sqsubseteq \upsilon_2$;
+            \item $s \sqcup \upsilon \in S'^\Diamond$ iff $s \in S^\Diamond \ \& \ \upsilon \in (N \setminus \{\sigma \sqcup \tau\})$;
+            \item $|q|' = |q|$ for $q \in \mathsf{At}$;
+            \item $|p|' = \langle \{\Box \sqcup \sigma\}, \{\Box \sqcup \tau\} \rangle = \langle \{\sigma\}, \{\tau\} \rangle $.
+        \end{itemize}
+    Otherwise, $\At \boxplus p = \langle \mathcal{L}, \bm{M}, \SB, \Delta, t+1\rangle$
+\end{definition}
+
+\begin{observation} Note that:
+    \begin{enumerate}
+        \item $S \subseteq S'$, and $\sqsubseteq'$ agrees with $\sqsubseteq$ on $S$.
+        \item $\sigma$ and $\tau$ are disjoint from each other and from every state in $S$.
+        \item $\bm{M}'$ is a model: $\langle S', \sqsubseteq' \rangle$ is a state space, $S'^\Diamond$ is closed under parts, and Exclusivity and Exhaustivity hold for every atom in $\mathsf{At} \cup \{p\}$.
+        \item For every $\varphi \in \mathcal{L}(\mathsf{At})$ and $s \in S$: $s \ver \varphi$ in $\bm{M}$ iff $s \ver \varphi$ in $\bm{M}'$; likewise for $\fal$. 
+        \item ......
+    \end{enumerate}
+\end{observation}
+
+\begin{definition}[Forgetting] Given an agent $\At$, \\
+    If $p \in \mathsf{At}$, forgetting $p$ in $\At$, written $\At \boxminus p = \langle L(\mathsf{At} \setminus \{p\}), \bm{M}', \SB, \Delta, t+1\rangle$, where $\bm{M}^{\boxminus p} = \langle S, S^\Diamond, \sqsubseteq, |\cdot|' \rangle$ such that $|\cdot|'$ is on $(\mathsf{At} \setminus \{p\})$, and $|q|' = |q|$ for every $q \in \mathsf{At} \setminus \{p\}$. \\
+    Otherwise, $\At \boxminus p = \langle \mathcal{L}, \bm{M}, \SB, \Delta, t+1\rangle$
+\end{definition}
+
+
+\begin{observation} Note that: 
+    \begin{enumerate}
+        \item With learning and forgetting in hand, one can define reinterpretation: Given an agent $\At$, if $p \in \mathsf{At}$, reinterpreting $p$ in $\At$, written $\At \boxtimes p = \langle \mathcal{L}, (\bm{M}^{\boxminus p})^{\boxplus p}, \SB, \Delta, t+2 \rangle$.
+        \item Learning does not affect entrenchment; forgetting with $p$ does not affect entrenchment of sentences in $L(\mathsf{At} \setminus \{p\})$.
+        \item Forgetting and reinterpretation (also reduction and merging) leave idle states, i.e., states in $S$ that are no longer parametric. For purely computational purposes, one can additionally define a cleanup operation that removes parameteric states and its fusion with other states if none of them is a part of any states in $\SB$. 
+    \end{enumerate}
+    
+\end{observation}
+
+These were operations that causes changes in the language. Below we further consider purely modellic change operations. 
+
+\subsection{Model change I: enlargement and reduction}
+
+\begin{definition}[Literals]
+    The set of literals over $\mathsf{At}$ is $\text{Lit}(\mathsf{At}) = \mathsf{At} \cup \{\lnot p : p \in \mathsf{At}\} \subseteq \mathcal{L}$.
+    For $\ell \in \text{Lit}(\mathsf{At})$, its complement $-\ell$ is $\lnot p$ if $\ell = p$, and $p$ if $\ell = \lnot p$.
+\end{definition}
+
+
+
+In the definitions below, $\mathcal{V}$ and $\mathcal{F}$ are evaluated in $\bm{M}$; and $\mathcal{V}'$ and $\mathcal{F}'$ are evaluated in $\bm{M}'$. We write $v_\ell$ and $f_\ell$ for an exact verifier and falsifier for $\ell$ respectively. 
+
+\begin{definition}[Consistent Set of Literals]
+    Given a model $\bm{M}$, a nonempty set of literals $C \subseteq \text{Lit}(\mathsf{At})$ is consistent in $\bm{M}$ iff $\bigsqcup \{v_\ell: \ell \in C \} \in S^\Diamond$.
+\end{definition}
+
+\begin{definition}[Enlargement] Given an agent $\At$, \\
+    Let $N = \{\Box, \rho\}$, and $\text{NS} = \langle N, \sqsubseteq^{NS} \rangle$ is a state space such that $\Box \sqsubseteq^{NS} \rho$ and $S \cap N = \{\Box\}$ \\
+    If $C \subseteq \text{Lit}(\mathsf{At})$ is consistent in $\bm{M}$, enlarging $\At$ with $C$, written $\At \Cup C = \langle \mathcal{L}, \bm{M}', \SB, \Delta, t+1 \rangle$, where $\bm{M}' = \langle S', S'^\Diamond, \sqsubseteq', |\cdot|' \rangle$ such that:
+    \begin{itemize}
+        \item $S' = \{s \sqcup \upsilon : s \in S \ \& \ \upsilon \in N\}$;
+        \item $x \sqsubseteq' y$ iff $x = s_1 \sqcup \upsilon_1$ and $y = s_2 \sqcup \upsilon_2$ where $s_1, s_2 \in S$ and $\upsilon_1, \upsilon_2 \in N$, and $s_1 \sqsubseteq s_2$ and $\upsilon_1 \sqsubseteq^{NS} \upsilon_2$;
+        \item $s \in S'^\Diamond$ iff $s \in S^\Diamond$, for $s \in S$;
+        \item $s \sqcup \rho \in S'^\Diamond$ iff there is a set $\{v_\ell: \ell \in C \}$ such that $s \sqcup \bigsqcup\{v_\ell: \ell \in C \} \in S^\Diamond$;
+        \item $\mathcal{V}'(\ell) = \mathcal{V}(\ell) \cup \{\rho\}$ for $\ell \in C$.
+    \end{itemize}
+    Otherwise, $\At \Cup C = \langle \mathcal{L}, \bm{M}, \SB, \Delta, t+1 \rangle$.
+\end{definition}
+
+\begin{observation} Note that:
+    \begin{enumerate}
+        \item $S \subseteq S'$, $\sqsubseteq'$ agrees with $\sqsubseteq$ on $S$, and $\rho$ is disjoint from every state in $S$.
+        \item $\bm{M}'$ is a model: $S'$ is a state space, $S'^\Diamond$ is closed under parts, and Exclusivity and Exhaustivity hold for every atom in $\mathsf{At}$. 
+        \item For every $\varphi \in \mathcal{L}$ and $s \in S$: $s \ver \varphi$ in $\bm{M}$ iff $s \ver \varphi$ in $\bm{M}'$; likewise for $\fal$. Thus, enlargement does not affect entrenchment.
+        \item ......
+    \end{enumerate}
+\end{observation}
+
+%=====================================
+
+\begin{definition}[Common Verifiers]
+    Given a model $\bm{M}$, for a non-empty consistent set of literals $C \subseteq \text{Lit}(\mathsf{At})$, the set of common verifiers of $C$ in $\bm{M}$, written $\text{CV}(C) = \{s: \forall \ell \in C \ s \ver \ell \}$.
+\end{definition}
+
+\begin{definition}[$s$--ignorant Worlds of $C$ and Reducible States]
+    Given a model $\bm{M}$, for a non-empty consistent set of literals $C \subseteq \text{Lit}(\mathsf{At})$ and $s \in \text{CV}(C)$, the set of $s$--ignorant worlds of $C$ $\text{wig}(C, s)$ $= \{w \in W(\bm{M}): \forall \ell \in C \ \exists \sigma (\sigma \in (\mathcal{V}(\ell) \cup \mathcal{F}(\ell) \setminus \{s\}) \ \& \ \sigma \sqsubseteq w) \}$; \\
+    The reducible states of $C$, written $\text{Red}(C) = \{r \in \text{CV}(C): \text{wig}(C, r) \neq \varnothing\}$ 
+\end{definition}
+
+
+\begin{definition}[Reducing]\label{def:reducing}
+    Given an agent $\At$ and a selection function $\gamma^{\text{red}}$ on $S$, let us write $\hat{r}$ for $\gamma^{\text{red}}(\text{Red}(C))$. Then, for a non-empty $C \subseteq \text{Lit}(\mathsf{At})$ and $r \in S$, \\
+    if $\text{Red}(C) \neq \varnothing$ and $\text{card}(\mathcal{V}(\ell)) \geqslant 2$ for every $\ell \in C$, reducing $\At$ with $C$, written $\At \Cap C = \langle \mathcal{L}, \bm{M}', \SB, \Delta, t+1 \rangle$, where $\bm{M}' = \langle S, S'^\Diamond, \sqsubseteq, |\cdot|' \rangle$ such that:
+    \begin{itemize}
+        \item $|p|' = |p|$ if $p, \lnot p \notin C$; 
+        \item $|p|' = \langle \mathcal{V}(p) \setminus \{\hat{r}\}, \mathcal{F}(p) \setminus \{\hat{r}\} \rangle$ otherwise;
+        \item $S'^\Diamond = \{ s : \exists w \in \text{wig}(C, \hat{r}) \ (s \sqsubseteq w) \}$.
+    \end{itemize}
+    Otherwise, $\At \Cap C = \langle \mathcal{L}, \bm{M}, \SB, \Delta, t+1 \rangle$.
+\end{definition}
+
+
+\begin{observation} Note that:
+    \begin{enumerate}
+        \item Reducing may affect entrenchment. With that consideration, one may hope the selection function $\gamma^{\text{red}}$ to prioritize states that is not included in the verifier base, and if everything in is included prioritize the most peripheral (in the absolute sense, see definition 3.3.). I leave this work to future works.
+        \item ......
+    \end{enumerate}
+\end{observation}
+But we will need another notion of reducing, namely, reducing relative to $C'$. The idea is to preserve the common verifier of $C'$ while reducing $C$. In fact, then the previous notion of reducing is merely a special case where $C' = \varnothing$. $\varnothing$ is a consistent set of literals because $\bigsqcup \varnothing = \Box \in S^\Diamond$. 
+
+\begin{definition}[Reducible State of $C$ Relative to $C'$]
+    The reducible states of $C$ relative to $C'$, written $\text{Red}(C, C') = \{r \in (\text{CV}(C) \setminus \text{CV}(C')): \text{wig}(C, r) \neq \varnothing \}$
+\end{definition}
+
+
+\begin{definition}[Reducing Relative to $C'$]
+    Given an agent $\At$ and a selection function $\gamma^{\text{red}}$ on $S$, let us write $\hat{r}$ for $\gamma^{\text{red}}(\text{Red}(C))$. Then, for a non-empty $C \subseteq \text{Lit}(\mathsf{At})$ and $r \in S$
+    Given an agent $\At$ and a selection function $\gamma^{\text{red}}$ on $S$, let $\hat{r} = \gamma^{\text{red}}(\text{Red}(C, C'))$. Then, for two non-empty consistent sets of literals $C, C' \subseteq \text{Lit}(\mathsf{At})$, \\
+    if $\text{Red}(C, C') \neq \varnothing$ and $\text{card}(\mathcal{V}(\ell)) \geqslant 2$ for every $\ell \in C$, reducing $\At$ with $C$ relative to $C'$, written $\At \Cap (C, C') = \langle \mathcal{L}, \bm{M}', \SB, \Delta, t+1 \rangle$, where $\bm{M}' = \langle S, S'^\Diamond, \sqsubseteq, |\cdot|' \rangle$ such that:
+    \begin{itemize}
+        
+        \item $|p|' = |p|$ if $p, \lnot p \notin C$; 
+        \item $|p|' = \langle \mathcal{V}(p) \setminus \{\hat{r}\}, \mathcal{F}(p) \setminus \{\hat{r}\} \rangle$ otherwise;
+        \item $S'^\Diamond = \{ s : \exists w \in \text{wig}(C, \hat{r}) \ (s \sqsubseteq w) \}$.
+    \end{itemize}
+    Otherwise, $\At \Cap (C, C') = \langle \mathcal{L}, \bm{M}, \SB, \Delta, t+1 \rangle$.
+\end{definition}
+
+\subsection{Model change II: projection and merging}
+
+\begin{definition}[Distance] For $s_1, s_2 \in S$, the distance between $s_1$ and $s_2$, written $d(s_1, s_2) = \text{card}(\{\sigma \in P: \sigma \sqsubseteq (s_1 \sqcup s_2) \})$.
+    
+\end{definition}
+
+\begin{definition}[Blocked Worlds and Projectable States]
+    Given a model $\bm{M}$, for $\ell, \ell' \in \text{Lit}(\mathsf{At})$ and $v \in S$, the set of worlds blocked by projecting $v$ to $\ell'$ is
+    \[
+        \text{Blk}(v, \ell') = \{w \in W(\bm{M}) : v \sqsubseteq w \ \& \ \exists f \in \mathcal{F}(\ell') \ (f \sqsubseteq w)\},
+    \]
+    and the set of states projectable from $\ell$ to $\ell'$ is
+    \[
+        \mathrm{Prj}(\ell, \ell') = \{v \in (\mathcal{V}(\ell) \setminus \mathcal{V}(\ell')) : \exists w \in W(\bm{M}) \ (v \sqsubseteq w \ \& \ w \notin \text{Blk}(v, \ell'))\}.
+    \]
+\end{definition}
+
+\begin{definition}[Positive Projection] Given an agent $\At$ and a selection function $\gamma^{\text{prj}}$ on $S$, \\
+    if $\mathrm{Prj}(\ell, \ell') \neq \varnothing$, let
+    \[
+        \hat{v} = \gamma^{\text{prj}}(\{s \in \mathrm{Prj}(\ell, \ell') : \forall t \in \mathrm{Prj}(\ell, \ell') \ d(s, \textstyle\bigsqcup\mathcal{V}(\ell)) \leqslant d(t, \textstyle\bigsqcup\mathcal{V}(\ell))\}).
+    \]
+    Projecting $\ell$ to $\ell'$ in $\At$, written $\At \ltimes (\ell, \ell') = \langle \mathcal{L}, \bm{M}', \SB, \Delta, t+1 \rangle$, where $\bm{M}' = \langle S, S'^\Diamond, \sqsubseteq, |\cdot|' \rangle$ such that:
+    \begin{itemize}
+        \item $\mathcal{V}'(\ell') = \mathcal{V}(\ell') \cup \{\hat{v}\}$, and $|q|' = |q|$ for every other $q \in \mathsf{At}$;
+        \item $S'^\Diamond = \{u : \exists w \in (W(\bm{M}) \setminus \text{Blk}(\hat{v}, \ell')) \ (u \sqsubseteq w)\}$.
+    \end{itemize}
+    Otherwise, $\At \ltimes (\ell, \ell') = \langle \mathcal{L}, \bm{M}, \SB, \Delta, t+1 \rangle$.
+\end{definition}
+
+
+
+\begin{definition}[Projectable States]
+    Given a model $\bm{M}$, for $\ell, \ell' \in \mathcal{L}$, the set of states projectable from $\ell$ to $\ell'$ is
+    \[
+        \mathrm{Prj}(\ell, \ell') = \{v: v \in (\mathcal{V}(\ell) \setminus \mathcal{V}(\ell')) \ \& \ \exists s \in \mathcal{V}(\ell') \ (v \sqcup s \in S^\Diamond)\}.
+    \]
+\end{definition}
+
+\begin{definition}[Positive Projection] Given an agent $\At$ and a selection function $\gamma^{\text{prj}}$ on $S$, \\
+    If $\mathrm{Prj}(\ell, \ell') \neq \varnothing$, projecting $\ell$ to $\ell'$ in $\At$, written $\At \ltimes (\ell, \ell') = \langle \mathcal{L}, \bm{M}', \SB, \Delta, t+1 \rangle$, where $\bm{M}' = \langle S, S^\Diamond, \sqsubseteq, |\cdot|' \rangle$ such that:
+    \begin{itemize}
+        \item $\mathcal{V}'(\ell') = \mathcal{V}(\ell') \cup \{\gamma^{\text{prj}}(\{s \in \text{Prj}(\ell, \ell'): \forall t \in \text{Prj}(\ell, \ell') \ d(s, \bigsqcup\mathcal{V}(\ell)) \leqslant d(t, \bigsqcup\mathcal{V}(\ell))\})\}$.
+    \end{itemize}
+    Otherwise, $\At \ltimes (\ell, \ell') = \langle \mathcal{L}, \bm{M}, \SB, \Delta, t+1 \rangle$.
+\end{definition}
+
+
+
+% ==================================
+
+\begin{definition}[Mergeable Pairs]
+    Given a model $\bm{M}$, for $\ell, \ell' \in \text{Lit}(\mathsf{At})$, the set of mergeable pairs is
+    \[
+        \text{Mrg}(\ell, \ell') = \{(s, s') : s \in \mathcal{V}(\ell) \ \& \ s' \in \mathcal{V}(\ell') \ \& \ s \neq s' \ \& \ s \sqcup s' \in S^\Diamond \}
+    \]
+\end{definition}
+
+\begin{definition}[Merging] Given an agent $\At$ and a selection function $\gamma^{\text{mrg}}$ on non-empty sets of pairs of states, \\
+    If $\mathrm{Mrg}(\ell, \ell') \neq \varnothing$, let $(s, s') = \gamma^{\text{mrg}}(\{(s, s') \in \mathrm{Mrg}(\ell, \ell') : \forall (t, t') \in \mathrm{Mrg}(\ell, \ell') \ d(s, s') \leqslant d(t, t')\})$. \\
+    Merging $\ell$ and $\ell'$ in $\At$, written $\At \bowtie (\ell, \ell') = \langle \mathcal{L}, \bm{M}', \SB, \Delta, t+1 \rangle$, where $\bm{M}' = \langle S, S^\Diamond, \sqsubseteq, |\cdot|' \rangle$ such that:
+    \begin{itemize}
+        \item if $\ell \neq \ell'$: $\mathcal{V}'(\ell) = (\mathcal{V}(\ell) \setminus \{s\}) \cup \{s \sqcup s'\}$ and $\mathcal{V}'(\ell') = (\mathcal{V}(\ell') \setminus \{s'\}) \cup \{s \sqcup s'\}$;
+        \item if $\ell = \ell'$: $\mathcal{V}'(\ell) = (\mathcal{V}(\ell) \setminus \{s, s'\}) \cup \{s \sqcup s'\}$.
+    \end{itemize}
+    Otherwise, $\At \bowtie (\ell, \ell') = \langle \mathcal{L}, \bm{M}, \SB, \Delta, t+1 \rangle$.
+\end{definition}
+
+\begin{observation} Note that:
+    \begin{enumerate}
+        \item Exclusivity is preserved. (Exhaustivity?)
+        \item $\At \bowtie (\ell, \lnot \ell)$ is always vacuous.
+        \item Merging and projection may change entrenchment. Likewise with reduction, one may hope the selection function to prioritize states that is not included in the verifier base, or the most peripheral.
+        \item ......
+    \end{enumerate}
+\end{observation}
+
+
+Below is an informal idea of how can we model obvious cases of model change via six operations we defined. Here it is simply assumed that reducing and merging is well-defined.
+
+\begin{observation}[Learning and Forgetting] Immediate by $\boxplus$ and $\boxminus$. 
+\end{observation}
+
+\begin{observation}[Overlap and disjoint] Note that:
+    \begin{enumerate}
+        \item To make $\varphi$ and $\psi$ disjoint, every literal in $\varphi$ and $\psi$ must be disjoint. So we first define the product of the set of literals in $\varphi$ and that of $\psi$, and perform $\At \Cap C$ until vacuous for all member of the product. This may fail to ensure disjointness if there is a pair $\langle \ell, \ell' \rangle$ which is a member of the product, and after iterated reducing it is left with $\text{CV}(C) \neq \varnothing$ but either $\ell$ or $\ell'$ is left with only one exact verifier. In that case, we reinterpret such $\ell$ or $\ell'$ which is left with only one exact verifier (we first ignore whether the additional condition for exhaustivity can impose further complication).
+        \item To make $\varphi$ and $\psi$ overlap, we simply select a set of literals $C$ in $\varphi$ or $\psi$, provided that at least one of them is from $\varphi$ and at least one of them is from $\psi$, and enlarge with $C$. 
+    \end{enumerate}
+\end{observation}
+
+\begin{observation}[Containment and entailment] Note that:
+    \begin{enumerate}
+        \item For any $\varphi, \psi \in \mathcal{L}$, $\varphi \Rightarrow \psi$ iff $\lnot \psi \rightarrow \lnot \varphi$; and if $\varphi \rightarrow \psi$ and $\psi \rightarrow \chi$ then $\varphi \rightarrow \chi$; likewise for $\Rightarrow$. 
+        \item Let $(- \ell)$ be $\lnot p$ iff $\exists p \in \mathsf{At}$ such that $\ell = p$; and $p$ iff $\exists p \in \mathsf{At}$ such that $\ell = \lnot p$. By the previous observation, $\ell \Rightarrow \ell'$ iff $(- \ell') \rightarrow (- \ell)$. 
+        \item TBD
+
+        
+    \end{enumerate}
+\end{observation}
+
+\bibliography{refs}
+\end{document}
